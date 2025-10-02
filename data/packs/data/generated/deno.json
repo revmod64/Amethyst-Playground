@@ -2,7 +2,7 @@
     "imports": {
         "Regolith-Generators": "jsr:@frederoxdev/regolith-generators",
         "@/RP/": "../../RP/",
-        "@/Generators/": "../generated/"
+        "@/BP/": "../../BP/"
     },
     "compilerOptions": {
         "jsx": "react",

@@ -1,6 +1,6 @@
 -- Mod Options
 local mod_name = "Amethyst-Playground" -- Replace with the name of your mod
-local targetMajor, targetMinor, targetPatch = 1, 21, 3 -- Replace with the target minecraft version
+local targetMajor, targetMinor, targetPatch = 1, 21, 3 -- 1.21.0.3 (Other versions not supported by Amethyst)
 
 option("automated_build")
     set_default(false)
@@ -35,7 +35,7 @@ else
     modFolder = path.join(
         amethystFolder,
         "mods",
-        string.format("%s@dev", mod_name)
+        string.format("%s@0.0.0-dev", mod_name)
     )
 end
 
@@ -50,7 +50,6 @@ add_cxxflags("/O2", "/DNDEBUG", "/MD", "/EHsc", "/FS", "/MP")
 add_ldflags("/OPT:REF", "/OPT:ICF", "/INCREMENTAL:NO", {force = true})
 
 set_targetdir(modFolder)
-set_toolchains("msvc", {asm = "nasm"})
 
 package("Runtime-Importer")
     set_kind("binary")
@@ -131,29 +130,22 @@ target(mod_name)
     set_policy("build.optimization.lto", true )
     set_policy("build.across_targets_in_parallel", true )
 
-    add_files("src/**.cpp", "packages/**.cpp")
-
-    -- Uncomment if you plan to use ASM
-    -- add_files("src/**.asm")
-    --     set_toolset("as", "nasm")
-    --     add_asflags("-f win64", { force = true })
+    add_files("src/**.cpp")
 
     add_defines(
         string.format('MOD_TARGET_VERSION_MAJOR=%d', targetMajor),
         string.format('MOD_TARGET_VERSION_MINOR=%d', targetMajor),
         string.format('MOD_TARGET_VERSION_PATCH=%d', targetMajor),
         'ENTT_PACKED_PAGE=128',
-        'AMETHYST_EXPORTS',
-        'JSONCPP_VALUE_USE_INTERNAL_MAP=1'
+        'AMETHYST_EXPORTS'
     )
 
     -- Deps
     add_packages("AmethystAPI", "libhat")
-    add_links("user32", "oleaut32", "windowsapp", path.join(os.curdir(), ".importer/lib/Minecraft.Windows.lib"))
+    add_links("user32", "windowsapp", path.join(os.curdir(), ".importer/lib/Minecraft.Windows.lib"))
 
     add_includedirs("src", {public = true})
-    add_includedirs("packages", {public = true})
-    add_headerfiles("src/**.hpp", "packages/**.h")
+    add_headerfiles("src/**.hpp")
 
     before_build(function (target)
         local importer_dir = path.join(os.curdir(), ".importer");
@@ -165,7 +157,7 @@ target(mod_name)
             ".importer/bin/Amethyst.SymbolGenerator.exe",
             "--input", string.format("%s", input_dir),
             "--output", string.format("%s", generated_dir),
-            "--filters", "minecraft",
+            "--filters", "mc",
             "--",
             "-x c++",
             "-include-pch", path.join(generated_dir, "pch.hpp.pch"),

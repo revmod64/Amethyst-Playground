@@ -1,6 +1,10 @@
 /build
 /.xmake
 /.vscode/compile_commands.json
-/vsxmake2022
-/.vs
 /.importer
+/vsxmake2022
+
+!data/packs/RP/textures/blocks
+!data/packs/RP/textures/items
+!data/packs/RP/textures/entity
+!data/packs/BP
