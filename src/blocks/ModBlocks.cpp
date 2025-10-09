@@ -5,6 +5,7 @@
 #include <mc/src/common/world/level/block/definition/BlockDefinitionGroup.hpp>
 #include <mc/src/common/world/item/registry/ItemRegistry.hpp>
 #include <mc/src/common/world/item/BlockItem.hpp>
+#include <mc/src-client/common/client/renderer/block/BlockGraphics.hpp>
 
 WeakPtr<BlockLegacy> ModBlocks::mTestBlock = nullptr;
 
@@ -13,26 +14,17 @@ void ModBlocks::RegisterModBlocks(RegisterBlocksEvent &ev)
     Log::Info("Register Mod Blocks!");
 
     Material& dirtMaterial = Material::getMaterial(MaterialType::Dirt);
-    short newId = ++ev.blockDefinitions.mLastBlockId;
-    Log::Info("last block id {}", newId);
-
-    mTestBlock = BlockTypeRegistry::registerBlock<BlockLegacy>("fx_tests:test_block", newId, dirtMaterial);
-    Log::Info("block id {} {}", mTestBlock->mID, offsetof(BlockLegacy, mID));
-    mTestBlock->mIsVanilla = false;
+    mTestBlock = BlockTypeRegistry::registerBlock<BlockLegacy>("fx_tests:test_block", ev.blockDefinitions.getNextBlockId(), dirtMaterial);
 }
 
 void ModBlocks::RegisterBlockItems(RegisterItemsEvent& ev)
 {
-    Log::Info("Block item: {}", mTestBlock->mNameInfo.mFullName.getString());
     auto& item = *ev.itemRegistry.registerItemShared<BlockItem>(mTestBlock->mNameInfo.mFullName.getString(), mTestBlock->getBlockItemId(), mTestBlock->mNameInfo.mFullName);
-
-    if (item.mLegacyBlock->isAir()) {
-        Log::Error("Registering failed for {}", item.getFullItemName());
-    }
-
-    Log::Info("{}", item.mFullName.getString());
-
     item.setIsHiddenInCommands(ItemCommandVisibility::Visible);
-    item.setCategory(CreativeItemCategory::Nature);
-    
+}
+
+void ModBlocks::InitBlockGraphics(InitBlockGraphicsEvent& ev) {
+    BlockGraphics* testBlockGraphics = BlockGraphics::createBlockGraphics(mTestBlock->mNameInfo.mFullName.getString(), BlockShape::BLOCK); // use simple block geometry
+    testBlockGraphics->setTextureItem("diamond_block", "diamond_block", "diamond_block", "diamond_block", "diamond_block", "diamond_block"); // sets diamond_block texture on all sides
+    testBlockGraphics->setDefaultCarriedTextures();
 }

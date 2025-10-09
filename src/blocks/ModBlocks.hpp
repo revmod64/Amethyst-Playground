@@ -7,5 +7,6 @@ public:
     static WeakPtr<BlockLegacy> mTestBlock;
 
     static void RegisterModBlocks(RegisterBlocksEvent& ev);
+    static void InitBlockGraphics(InitBlockGraphicsEvent& ev);
     static void RegisterBlockItems(RegisterItemsEvent& ev);
 };

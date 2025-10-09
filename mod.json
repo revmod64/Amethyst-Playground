@@ -2,7 +2,7 @@
     "format_version": "1.1.0",
     "meta": {
         "name": "Amethyst-Playground",
-        "version": "0.0.0-dev",
+        "version": "1.0.0",
         "namespace": "fx_tests",
         "author": "FrederoxDev",
         "uuid": "216bb13b-803f-4770-a0f8-517acda5fd0c",

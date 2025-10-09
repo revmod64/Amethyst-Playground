@@ -27,6 +27,7 @@ public:
 		const Block& block = region.getBlock(pos);
 
 		Log::Info("{} {}", pos, block.mLegacyBlock->mNameInfo.mFullName.getString());
+		return InteractionResult::Result::SUCCESS | InteractionResult::Result::SWING;
 	}
 };
 
@@ -34,9 +35,9 @@ void ModItems::RegisterItems(RegisterItemsEvent& ev)
 {
 	Log::Info("Register Mod Items!");
 
-	auto& exampleItem = ev.itemRegistry.registerItemShared<Item>("fx_tests:example_item", ev.itemRegistry.mMaxItemID++)
+	auto& exampleItem = ev.itemRegistry.registerItemShared<Item>("fx_tests:example_item", ev.itemRegistry.getNextItemID())
 		->setIconInfo("diamond", 0)
 		.setMaxStackSize(16);
-
-	ev.itemRegistry.registerItemShared<ExampleItem2>("fx_tests:example_item_2", ev.itemRegistry.mMaxItemID++);
+	
+	ev.itemRegistry.registerItemShared<ExampleItem2>("fx_tests:example_item_2", ev.itemRegistry.getNextItemID());
 }
