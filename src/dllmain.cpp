@@ -12,6 +12,15 @@ void RegisterInputs(RegisterInputsEvent& ev) {
         });
 }
 
+#include <mc/src/common/world/actor/ActorFactory.hpp>
+
+SafetyHookInline _ActorFactory_createSpawnedActor;
+
+OwnerPtr<EntityContext> ActorFactory_createSpawnedActor(ActorFactory* self, const ActorDefinitionIdentifier& unk0, Actor* unk1, const Vec3& unk2, const Vec2& unk3) {
+    return _ActorFactory_createSpawnedActor
+        .call<OwnerPtr<EntityContext>, ActorFactory*, const ActorDefinitionIdentifier&, Actor*, const Vec3&, const Vec2&>(self, unk0, unk1, unk2, unk3);
+}
+
 // Ran when the mod is loaded into the game by AmethystRuntime
 ModFunction void Initialize(AmethystContext& ctx, const Amethyst::Mod& mod) 
 {
@@ -19,6 +28,7 @@ ModFunction void Initialize(AmethystContext& ctx, const Amethyst::Mod& mod)
     Amethyst::InitializeAmethystMod(ctx, mod);
 
     auto& hooks = Amethyst::GetHookManager();
+    HOOK(ActorFactory, createSpawnedActor);
 
     Amethyst::EventBus& bus = Amethyst::GetEventBus();
     bus.AddListener<RegisterItemsEvent>(&ModItems::RegisterItems);
