@@ -1,11 +1,11 @@
 {
     "format_version": "1.1.0",
     "meta": {
-        "name": "Amethyst-Playground",
-        "version": "1.0.0",
-        "namespace": "fx_tests",
-        "author": "FrederoxDev",
-        "uuid": "216bb13b-803f-4770-a0f8-517acda5fd0c",
+        "name": "Test-Custom-Dimensions",
+        "version": "0.1.0",
+        "namespace": "cdim",
+        "author": "revmod64",
+        "uuid": "1ffc8ee7-a448-48c4-8d1f-b2f36499e50a",
         "dependencies": [
             {
                 "dependency_uuid": "e56c3987-fd4a-4590-9923-a07fc4be7250",

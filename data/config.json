@@ -1,34 +1,25 @@
 {
 	"$schema": "https://raw.githubusercontent.com/Bedrock-OSS/regolith-schemas/main/config/v1.4.json",
-	"author": "FrederoxDev",
-	"name": "Amethyst-Playground",
+	"author": "revmod64",
+	"name": "Test-Custom-Dimensions",
 	"packs": {
 		"resourcePack": "./packs/RP",
 		"behaviorPack": "./packs/BP"
 	},
 	"regolith": {
 		"dataPath": "./packs/data",
-		"filterDefinitions": {
-			"regolith_generators": {
-				"url": "github.com/FrederoxDev/Regolith-Generators",
-				"version": "1.0.4"
-			}
-		},
+		"filterDefinitions": {},
 		"formatVersion": "1.4.0",
 		"profiles": {
 			"default": {
 				"export": {
-					"bpPath": "%localappdata%/Packages/Microsoft.MinecraftUWP_8wekyb3d8bbwe/LocalState/games/com.mojang/amethyst/mods/Amethyst-Playground@0.0.0-dev/behavior_packs/main_bp",
+					"bpPath": "%localappdata%/Packages/Microsoft.MinecraftUWP_8wekyb3d8bbwe/LocalState/games/com.mojang/amethyst/mods/Test-Custom-Dimensions@0.0.0-dev/behavior_packs/main_bp",
 					"build": "standard",
 					"readOnly": false,
-					"rpPath": "%localappdata%/Packages/Microsoft.MinecraftUWP_8wekyb3d8bbwe/LocalState/games/com.mojang/amethyst/mods/Amethyst-Playground@0.0.0-dev/resource_packs/main_rp",
+					"rpPath": "%localappdata%/Packages/Microsoft.MinecraftUWP_8wekyb3d8bbwe/LocalState/games/com.mojang/amethyst/mods/Test-Custom-Dimensions@0.0.0-dev/resource_packs/main_rp",
 					"target": "exact"
 				},
-				"filters": [
-					{
-						"filter": "regolith_generators"
-					}
-				]
+				"filters": []
 			},
 			"local": {
 				"export": {
